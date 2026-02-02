@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ACP Enterprises – Renovation Cost Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+        .container {
+            max-width: 420px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #1f2937;
+        }
+        p.tagline {
+            text-align: center;
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+        label {
+            font-size: 14px;
+            margin-top: 10px;
+            display: block;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #111827;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #000;
+        }
+        .result {
+            margin-top: 20px;
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #047857;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ACP Enterprises</h1>
+    <p class="tagline">"We build your comfort at a comfort price"</p>
+
+    <label>Name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label>Phone Number</label>
+    <input type="tel" id="phone" placeholder="Enter your phone number">
+
+    <label>Built-up Area (sq.ft)</label>
+    <input type="number" id="area" placeholder="Eg: 1000">
+
+    <label>Location</label>
+    <input type="text" id="location" placeholder="City / Area">
+
+    <button onclick="calculateCost()">Calculate Renovation Cost</button>
+
+    <div class="result" id="result" style="display:none;"></div>
+</div>
+
+<script>
+function calculateCost() {
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const area = document.getElementById("area").value;
+    const location = document.getElementById("location").value;
+
+    if (!name || !phone || !area || !location) {
+        alert("Please fill all details");
+        return;
+    }
+
+    const costPerSqft = 1800; // current renovation cost
+    const inflationRate = 0.07; // 7% inflation
+    const years = 5;
+
+    const currentCost = area * costPerSqft;
+    const futureCost = currentCost * Math.pow(1 + inflationRate, years);
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").innerHTML = `
+        <p><strong>Estimated Cost (Now):</strong> 
+        <span class="highlight">₹${currentCost.toLocaleString()}</span></p>
+
+        <p><strong>Estimated Cost After 5 Years:</strong> 
+        <span class="highlight">₹${futureCost.toFixed(0).toLocaleString()}</span></p>
+
+        <p style="font-size:12px;color:#6b7280;">
+        *This is a rough estimate based on current market trends and inflation.</p>
+    `;
+
+    const whatsappMessage = `
+ACP Enterprises – Renovation Enquiry
+
+Name: ${name}
+Phone: ${phone}
+Location: ${location}
+Area: ${area} sq.ft
+
+Renovation Cost Now: ₹${currentCost.toLocaleString()}
+Renovation Cost After 5 Years: ₹${futureCost.toFixed(0).toLocaleString()}
+    `;
+
+    const whatsappURL = `https://wa.me/918489362760?text=${encodeURIComponent(whatsappMessage)}`;
+    window.open(whatsappURL, "_blank");
+}
+</script>
+
+</body>
+</html>
